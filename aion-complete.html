@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AION Platform - Advanced Intelligence Oversight Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            position: relative;
+        }
+        
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1" fill="white" opacity="0.1"/><circle cx="50" cy="10" r="0.5" fill="white" opacity="0.1"/><circle cx="10" cy="60" r="0.5" fill="white" opacity="0.1"/><circle cx="90" cy="40" r="0.5" fill="white" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.3;
+        }
+        
+        .floating {
+            animation: floating 6s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(147, 51, 234, 0.5); }
+            50% { box-shadow: 0 0 40px rgba(147, 51, 234, 0.8); }
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .text-gradient {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .status-dot {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.8s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .feature-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover .feature-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .tech-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .tech-card:hover {
+            border-color: #667eea;
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white/95 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl flex items-center justify-center pulse-glow">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold text-gradient">AION</h1>
+                        <p class="text-xs text-gray-500 -mt-1">Advanced Intelligence Oversight</p>
+                    </div>
+                    <span class="bg-gradient-to-r from-purple-600 to-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
+                        PROTOCOL
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#overview" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">Overview</a>
+                    <a href="#features" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">Features</a>
+                    <a href="#technology" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">Technology</a>
+                    <a href="#analytics" class="text-gray-700 hover:text-purple-600 transition-colors font-medium">Analytics</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 bg-green-50 px-3 py-2 rounded-lg">
+                        <div class="w-2 h-2 bg-green-500 rounded-full status-dot"></div>
+                        <span class="text-sm font-medium text-green-700">
+                            Status: <span id="status" class="font-bold">Online</span>
+                        </span>
+                    </div>
+                    <button class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors font-medium shadow-lg">
+                        <i class="fas fa-download mr-2"></i>Download
+                    </button>
+                    <button class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-4 py-2 rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all font-medium shadow-lg">
+                        <i class="fas fa-rocket mr-2"></i>Publish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="gradient-bg text-white py-24 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center slide-in">
+                <div class="floating mb-8">
+                    <div class="w-32 h-32 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center mx-auto mb-6 border-4 border-white/30">
+                        <i class="fas fa-brain text-6xl text-white"></i>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <span class="bg-white/20 backdrop-blur-sm text-white px-4 py-2 rounded-full text-sm font-medium">
+                        🚀 NEXT-GENERATION AI PLATFORM
+                    </span>
+                </div>
+                
+                <h2 class="text-6xl md:text-8xl font-bold mb-6 leading-tight">
+                    AION Protocol
+                </h2>
+                
+                <p class="text-xl md:text-2xl mb-4 opacity-90 font-light">
+                    Advanced Intelligence Oversight Network
+                </p>
+                
+                <p class="text-lg md:text-xl mb-12 opacity-80 max-w-3xl mx-auto font-light leading-relaxed">
+                    World's first Sanskrit grammar-focused LLM competition platform with self-evolving AI capabilities, real-time competitive evaluation, and multi-model integration
+                </p>
+                
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 transform hover:scale-105 transition-transform border border-white/20">
+                        <div class="text-4xl font-bold mb-2">18+</div>
+                        <div class="text-sm opacity-90 font-medium">Core Features</div>
+                        <div class="text-xs opacity-70 mt-1">Revolutionary AI</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 transform hover:scale-105 transition-transform border border-white/20">
+                        <div class="text-4xl font-bold mb-2">70+</div>
+                        <div class="text-sm opacity-90 font-medium">Total Features</div>
+                        <div class="text-xs opacity-70 mt-1">Complete Platform</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 transform hover:scale-105 transition-transform border border-white/20">
+                        <div class="text-4xl font-bold mb-2">15+</div>
+                        <div class="text-sm opacity-90 font-medium">Database Tables</div>
+                        <div class="text-xs opacity-70 mt-1">Scalable Architecture</div>
+                    </div>
+                    <div class="bg-white/20 backdrop-blur-sm rounded-2xl p-6 transform hover:scale-105 transition-transform border border-white/20">
+                        <div class="text-4xl font-bold mb-2">10.9K</div>
+                        <div class="text-sm opacity-90 font-medium">Lines of Code</div>
+                        <div class="text-xs opacity-70 mt-1">Clean Implementation</div>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button class="bg-white text-purple-700 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-100 transition-all transform hover:scale-105 shadow-2xl">
+                        <i class="fas fa-play mr-3"></i>Launch Platform
+                    </button>
+                    <button class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-purple-700 transition-all transform hover:scale-105">
+                        <i class="fas fa-eye mr-3"></i>View Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <div class="inline-block bg-purple-100 text-purple-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                    POWERFUL CAPABILITIES
+                </div>
+                <h3 class="text-5xl font-bold text-gray-900 mb-6">Platform Features</h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Complete AI platform with advanced capabilities designed for the future of intelligent systems
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Sanskrit Grammar -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl card-hover border border-gray-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-language text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Sanskrit Grammar</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Advanced Sanskrit grammar processing and analysis with traditional knowledge integration
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Advanced grammar parsing engine
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Traditional knowledge integration
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Real-time analysis capabilities
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Self-Evolving LLMs -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl card-hover border border-gray-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-dna text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Self-Evolving LLMs</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        AI models that improve through genetic algorithms and continuous learning
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Genetic evolution algorithms
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Self-improvement capabilities
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Adaptive learning systems
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Real-time Analytics -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl card-hover border border-gray-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-2xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-chart-line text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Real-time Analytics</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Comprehensive dashboards and performance tracking with live updates
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Live performance dashboards
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Advanced metrics tracking
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Real-time monitoring
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Live Competitions -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl card-hover border border-gray-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-red-500 to-red-600 rounded-2xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-trophy text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Live Competitions</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Real-time AI model competitions and leaderboards with fair evaluation
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Real-time scoring systems
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Global leaderboard tracking
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Competition management
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Security & Oversight -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl card-hover border border-gray-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-yellow-500 to-orange-600 rounded-2xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-shield-alt text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Security & Oversight</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Advanced security and AI oversight capabilities with ethical monitoring
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Security monitoring systems
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            AI oversight protocols
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Compliance tracking
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Multi-Model Integration -->
+                <div class="bg-white rounded-2xl p-8 shadow-xl card-hover border border-gray-100">
+                    <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl flex items-center justify-center mb-6 feature-icon">
+                        <i class="fas fa-network-wired text-white text-2xl"></i>
+                    </div>
+                    <h4 class="text-xl font-bold mb-4 text-gray-900">Multi-Model Integration</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Seamless integration between AI models with unified management
+                    </p>
+                    <ul class="text-sm text-gray-500 space-y-2">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Universal model compatibility
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Cross-model communication
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-green-500 mr-2"></i>
+                            Unified management system
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Stack Section -->
+    <section id="technology" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <div class="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                    MODERN TECH STACK
+                </div>
+                <h3 class="text-5xl font-bold text-gray-900 mb-6">Technology Stack</h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Built with cutting-edge technologies for scalability, performance, and reliability
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+                <div class="tech-card bg-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <div class="text-sm font-semibold text-gray-900">Next.js 15</div>
+                    <div class="text-xs text-gray-500 mt-1">Framework</div>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-4">📘</div>
+                    <div class="text-sm font-semibold text-gray-900">TypeScript</div>
+                    <div class="text-xs text-gray-500 mt-1">Language</div>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <div class="text-sm font-semibold text-gray-900">Tailwind CSS</div>
+                    <div class="text-xs text-gray-500 mt-1">Styling</div>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-4">🗄️</div>
+                    <div class="text-sm font-semibold text-gray-900">Prisma ORM</div>
+                    <div class="text-xs text-gray-500 mt-1">Database</div>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-4">🔌</div>
+                    <div class="text-sm font-semibold text-gray-900">Socket.IO</div>
+                    <div class="text-xs text-gray-500 mt-1">Real-time</div>
+                </div>
+                <div class="tech-card bg-white p-6 rounded-2xl text-center shadow-lg">
+                    <div class="text-4xl mb-4">🤖</div>
+                    <div class="text-sm font-semibold text-gray-900">Z-AI SDK</div>
+                    <div class="text-xs text-gray-500 mt-1">AI Engine</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section id="analytics" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <div class="inline-block bg-green-100 text-green-800 px-4 py-2 rounded-full text-sm font-semibold mb-4">
+                    REAL-TIME METRICS
+                </div>
+                <h3 class="text-5xl font-bold text-gray-900 mb-6">Live Platform Status</h3>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Real-time monitoring and platform metrics
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-8 text-center shadow-lg border border-blue-200">
+                    <div class="text-4xl font-bold text-blue-600 mb-2" id="active-models">24</div>
+                    <div class="text-sm text-blue-800 font-medium">Active Models</div>
+                    <div class="text-xs text-blue-600 mt-1">
+                        <i class="fas fa-arrow-up mr-1"></i>12% from last week
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-2xl p-8 text-center shadow-lg border border-green-200">
+                    <div class="text-4xl font-bold text-green-600 mb-2" id="competitions-run">156</div>
+                    <div class="text-sm text-green-800 font-medium">Competitions Run</div>
+                    <div class="text-xs text-green-600 mt-1">
+                        <i class="fas fa-arrow-up mr-1"></i>8% from last week
+                    </div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-purple-50 to-purple-100 rounded-2xl p-8 text-center shadow-lg border border-purple-200">
+                    <div class="text-4xl font-bold text-purple-600 mb-2" id="avg-improvement">89%</div>
+                    <div class="text-sm text-purple-800 font-medium">Avg. Improvement</div>
+                    <div class="text-xs text-purple-600 mt-1">Through evolution</div>
+                </div>
+                
+                <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-8 text-center shadow-lg border border-orange-200">
+                    <div class="text-4xl font-bold text-orange-600 mb-2" id="sanskrit-tokens">1.2M</div>
+                    <div class="text-sm text-orange-800 font-medium">Sanskrit Tokens</div>
+                    <div class="text-xs text-orange-600 mt-1">In vocabulary</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <div class="flex items-center justify-center space-x-3 mb-6">
+                    <div class="w-12 h-12 bg-gradient-to-r from-purple-600 to-blue-600 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-brain text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold">AION</span>
+                </div>
+                <p class="text-gray-400 mb-4 text-lg">Advanced Intelligence Oversight Network</p>
+                <p class="text-gray-500 text-sm mb-8">Building the future of Sanskrit AI with self-evolving, competitive, and integrated language models</p>
+                <div class="flex justify-center space-x-6 mb-8">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-twitter text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-linkedin text-xl"></i>
+                    </a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                        <i class="fab fa-discord text-xl"></i>
+                    </a>
+                </div>
+                <p class="text-gray-500 text-sm">&copy; 2025 AION Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Real-time status update
+        function updateStatus() {
+            const statusElement = document.getElementById("status");
+            const now = new Date();
+            statusElement.textContent = "Online - " + now.toLocaleTimeString();
+        }
+        
+        // Update metrics periodically
+        function updateMetrics() {
+            const activeModels = document.getElementById("active-models");
+            const competitionsRun = document.getElementById("competitions-run");
+            const avgImprovement = document.getElementById("avg-improvement");
+            const sanskritTokens = document.getElementById("sanskrit-tokens");
+            
+            // Simulate real-time updates
+            const currentModels = parseInt(activeModels.textContent);
+            const currentCompetitions = parseInt(competitionsRun.textContent);
+            
+            if (Math.random() > 0.7) {
+                activeModels.textContent = currentModels + 1;
+            }
+            
+            if (Math.random() > 0.8) {
+                competitionsRun.textContent = currentCompetitions + 1;
+            }
+        }
+        
+        // Initialize real-time updates
+        setInterval(updateStatus, 1000);
+        setInterval(updateMetrics, 5000);
+        updateStatus();
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+        
+        // Add loading animation
+        window.addEventListener('load', function() {
+            document.body.style.opacity = '0';
+            document.body.style.transition = 'opacity 0.5s ease-in-out';
+            setTimeout(() => {
+                document.body.style.opacity = '1';
+            }, 100);
+        });
+        
+        // Add intersection observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('slide-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all cards
+        document.querySelectorAll('.card-hover').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

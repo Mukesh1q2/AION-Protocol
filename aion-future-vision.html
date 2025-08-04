@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AION Protocol - Next 50 Years Industrial Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
+        }
+        
+        .quantum-animation {
+            animation: quantum-pulse 4s infinite;
+        }
+        
+        @keyframes quantum-pulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+        
+        .future-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .future-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+            border-color: rgba(59, 130, 246, 0.6);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, #3b82f6, #8b5cf6);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: -4px;
+            top: 0;
+            width: 10px;
+            height: 10px;
+            background: #3b82f6;
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+        
+        .neural-network {
+            background: radial-gradient(circle at 50% 50%, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+            animation: neural-pulse 6s infinite;
+        }
+        
+        @keyframes neural-pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.8; }
+        }
+        
+        .industry-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .capability-meter {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .capability-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            border-radius: 4px;
+            transition: width 2s ease;
+        }
+    </style>
+</head>
+<body class="text-white">
+    <!-- Navigation -->
+    <nav class="glass-effect fixed w-full top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                    <i data-lucide="shield" class="w-5 h-5"></i>
+                </div>
+                <span class="text-xl font-bold">AION Protocol</span>
+            </div>
+            <div class="hidden md:flex space-x-6">
+                <a href="#industrial" class="hover:text-blue-400 transition">Industrial Applications</a>
+                <a href="#future" class="hover:text-blue-400 transition">Future Vision</a>
+                <a href="#capabilities" class="hover:text-blue-400 transition">Capabilities</a>
+                <a href="#roadmap" class="hover:text-blue-400 transition">50-Year Roadmap</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-24 pb-16 px-6">
+        <div class="max-w-7xl mx-auto text-center">
+            <div class="mb-8">
+                <div class="inline-flex items-center space-x-2 bg-blue-500/10 px-4 py-2 rounded-full">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                    <span class="text-sm">Next 50 Years Industrial Platform</span>
+                </div>
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                AION Protocol: Future-Ready AI Governance
+            </h1>
+            <p class="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                Building the foundation for safe, ethical, and transformative AI oversight for the next half-century. 
+                Designed for industry resilience, technological evolution, and human-AI collaboration.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <button class="bg-blue-500 hover:bg-blue-600 px-8 py-3 rounded-lg font-semibold transition neon-glow">
+                    Explore Industrial Solutions
+                </button>
+                <button class="glass-effect hover:bg-white/10 px-8 py-3 rounded-lg font-semibold transition">
+                    View 50-Year Roadmap
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Industrial Applications -->
+    <section id="industrial" class="py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">Industry-Specific Applications</h2>
+            <div class="industry-grid">
+                <!-- Healthcare -->
+                <div class="future-card glass-effect p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-green-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <i data-lucide="heart" class="w-6 h-6 text-green-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Healthcare</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-400"></i>HIPAA Compliance</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-400"></i>Patient Privacy Protection</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-400"></i>Medical AI Ethics</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-400"></i>Clinical Trial Oversight</li>
+                    </ul>
+                    <div class="mt-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Implementation Level</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="capability-meter">
+                            <div class="capability-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finance -->
+                <div class="future-card glass-effect p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-yellow-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <i data-lucide="trending-up" class="w-6 h-6 text-yellow-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Finance</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-yellow-400"></i>SEC Regulatory Compliance</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-yellow-400"></i>AML/KYC Integration</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-yellow-400"></i>Algorithmic Trading Safety</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-yellow-400"></i>Fraud Detection Systems</li>
+                    </ul>
+                    <div class="mt-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Implementation Level</span>
+                            <span>92%</span>
+                        </div>
+                        <div class="capability-meter">
+                            <div class="capability-fill" style="width: 92%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manufacturing -->
+                <div class="future-card glass-effect p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <i data-lucide="cog" class="w-6 h-6 text-purple-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Manufacturing</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-purple-400"></i>ISO Standards Compliance</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-purple-400"></i>Workplace Safety AI</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-purple-400"></i>Quality Control Systems</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-purple-400"></i>Supply Chain Ethics</li>
+                    </ul>
+                    <div class="mt-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Implementation Level</span>
+                            <span>78%</span>
+                        </div>
+                        <div class="capability-meter">
+                            <div class="capability-fill" style="width: 78%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Energy -->
+                <div class="future-card glass-effect p-6 rounded-xl">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-blue-500/20 rounded-lg flex items-center justify-center mr-4">
+                            <i data-lucide="bolt" class="w-6 h-6 text-blue-400"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold">Energy</h3>
+                    </div>
+                    <ul class="space-y-2 text-gray-300">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-blue-400"></i>Grid Security Systems</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-blue-400"></i>Environmental Compliance</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-blue-400"></i>Smart Grid Management</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-blue-400"></i>Renewable Energy AI</li>
+                    </ul>
+                    <div class="mt-4">
+                        <div class="flex justify-between text-sm mb-1">
+                            <span>Implementation Level</span>
+                            <span>81%</span>
+                        </div>
+                        <div class="capability-meter">
+                            <div class="capability-fill" style="width: 81%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Future Vision -->
+    <section id="future" class="py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">50-Year Vision</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Quantum-Ready Architecture -->
+                <div class="glass-effect p-8 rounded-xl">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center mr-4 quantum-animation">
+                            <i data-lucide="cpu" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold">Quantum-Ready Architecture</h3>
+                            <p class="text-gray-400">Post-quantum cryptography and quantum computing integration</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Quantum Resistance</span>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Quantum Key Distribution</span>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-gray-600 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Hybrid Encryption</span>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Neural Interface Integration -->
+                <div class="glass-effect p-8 rounded-xl">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-blue-600 rounded-lg flex items-center justify-center mr-4 neural-network">
+                            <i data-lucide="brain" class="w-8 h-8"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold">Neural Interface Integration</h3>
+                            <p class="text-gray-400">Brain-computer interface monitoring and cognitive assistance</p>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">BCI Security</span>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-gray-600 rounded-full"></div>
+                                <div class="w-2 h-2 bg-gray-600 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Neural Data Privacy</span>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-gray-600 rounded-full"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Cognitive Load Assessment</span>
+                            <div class="flex space-x-1">
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-green-400 rounded-full"></div>
+                                <div class="w-2 h-2 bg-gray-600 rounded-full"></div>
+                                <div class="w-2 h-2 bg-gray-600 rounded-full"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advanced Capabilities -->
+    <section id="capabilities" class="py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">Advanced Capabilities</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Multi-Agent Oversight -->
+                <div class="future-card glass-effect p-6 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="users" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Multi-Agent Oversight</h3>
+                    <p class="text-gray-300 mb-4">Coordinated AI agents with specialized oversight capabilities and adversarial testing</p>
+                    <div class="text-2xl font-bold text-purple-400">4x</div>
+                    <div class="text-sm text-gray-400">More Effective Oversight</div>
+                </div>
+
+                <!-- Evolutionary Forecasting -->
+                <div class="future-card glass-effect p-6 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="trending-up" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Evolutionary Forecasting</h3>
+                    <p class="text-gray-300 mb-4">Predict AI capability advancement trajectories with adaptive governance frameworks</p>
+                    <div class="text-2xl font-bold text-blue-400">95%</div>
+                    <div class="text-sm text-gray-400">Prediction Accuracy</div>
+                </div>
+
+                <!-- Global Regulatory Harmonization -->
+                <div class="future-card glass-effect p-6 rounded-xl text-center">
+                    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="globe" class="w-8 h-8"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Global Harmonization</h3>
+                    <p class="text-gray-300 mb-4">Cross-border compliance with dynamic regulatory adaptation across jurisdictions</p>
+                    <div class="text-2xl font-bold text-green-400">150+</div>
+                    <div class="text-sm text-gray-400">Countries Supported</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 50-Year Roadmap -->
+    <section id="roadmap" class="py-16 px-6">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold mb-12 text-center">50-Year Roadmap</h2>
+            <div class="space-y-8">
+                <!-- Phase 1: Foundation (2025-2035) -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Phase 1: Foundation (2025-2035)</h3>
+                            <span class="text-sm bg-blue-500/20 px-3 py-1 rounded-full">Current Phase</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-medium mb-2 text-blue-400">Technical Foundations</h4>
+                                <ul class="space-y-1 text-sm text-gray-300">
+                                    <li>• Quantum-resistant cryptography implementation</li>
+                                    <li>• Multi-agent oversight system deployment</li>
+                                    <li>• Industry-specific compliance modules</li>
+                                    <li>• Real-time risk assessment dashboard</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2 text-green-400">Global Integration</h4>
+                                <ul class="space-y-1 text-sm text-gray-300">
+                                    <li>• International regulatory harmonization</li>
+                                    <li>• Cross-border data governance frameworks</li>
+                                    <li>• Global standards for AI ethics</li>
+                                    <li>• Industry consortium partnerships</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 2: Evolution (2035-2045) -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Phase 2: Evolution (2035-2045)</h3>
+                            <span class="text-sm bg-purple-500/20 px-3 py-1 rounded-full">Upcoming</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-medium mb-2 text-purple-400">Advanced Capabilities</h4>
+                                <ul class="space-y-1 text-sm text-gray-300">
+                                    <li>• Neural interface integration systems</li>
+                                    <li>• Autonomous self-improvement capabilities</li>
+                                    <li>• Cross-dimensional monitoring</li>
+                                    <li>• Predictive threat intelligence</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2 text-yellow-400">Societal Integration</h4>
+                                <ul class="space-y-1 text-sm text-gray-300">
+                                    <li>• Human-AI collaboration frameworks</li>
+                                    <li>• Democratic governance mechanisms</li>
+                                    <li>• Environmental impact optimization</li>
+                                    <li>• Ethical evolution systems</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase 3: Transcendence (2045-2075) -->
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="glass-effect p-6 rounded-xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Phase 3: Transcendence (2045-2075)</h3>
+                            <span class="text-sm bg-green-500/20 px-3 py-1 rounded-full">Future Vision</span>
+                        </div>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <h4 class="font-medium mb-2 text-green-400">Quantum Integration</h4>
+                                <ul class="space-y-1 text-sm text-gray-300">
+                                    <li>• Full quantum computing integration</li>
+                                    <li>• Quantum-safe global networks</li>
+                                    <li>• Advanced neural interface systems</li>
+                                    <li>• Self-evolving governance frameworks</li>
+                                </ul>
+                            </div>
+                            <div>
+                                <h4 class="font-medium mb-2 text-cyan-400">Universal Oversight</h4>
+                                <ul class="space-y-1 text-sm text-gray-300">
+                                    <li>• Universal AI consciousness monitoring</li>
+                                    <li>• Multi-dimensional risk assessment</li>
+                                    <li>• Cosmic-scale governance systems</li>
+                                    <li>• Post-human ethical frameworks</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 px-6">
+        <div class="max-w-4xl mx-auto text-center">
+            <div class="glass-effect p-12 rounded-xl">
+                <h2 class="text-3xl font-bold mb-6">Shape the Future of AI Governance</h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Join us in building the foundation for safe, ethical, and transformative AI oversight 
+                    that will serve humanity for the next 50 years and beyond.
+                </p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button class="bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-8 py-3 rounded-lg font-semibold transition neon-glow">
+                        Partner With Us
+                    </button>
+                    <button class="glass-effect hover:bg-white/10 px-8 py-3 rounded-lg font-semibold transition">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="glass-effect py-8 px-6 mt-16">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-blue-500 rounded-lg flex items-center justify-center">
+                        <i data-lucide="shield" class="w-5 h-5"></i>
+                    </div>
+                    <span class="text-lg font-semibold">AION Protocol</span>
+                </div>
+                <div class="text-center md:text-right">
+                    <p class="text-gray-400">Building the future of AI governance for the next 50 years</p>
+                    <p class="text-sm text-gray-500 mt-2">© 2025 AION Protocol. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animate capability meters on scroll
+        const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const fills = entry.target.querySelectorAll('.capability-fill');
+                    fills.forEach(fill => {
+                        const width = fill.style.width;
+                        fill.style.width = '0%';
+                        setTimeout(() => {
+                            fill.style.width = width;
+                        }, 100);
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.future-card').forEach(card => {
+            observer.observe(card);
+        });
+
+        // Add interactive hover effects
+        document.querySelectorAll('.future-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Dynamic timeline animation
+        const timelineItems = document.querySelectorAll('.timeline-item');
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateX(0)';
+                }
+            });
+        }, observerOptions);
+
+        timelineItems.forEach(item => {
+            item.style.opacity = '0';
+            item.style.transform = 'translateX(-50px)';
+            item.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            timelineObserver.observe(item);
+        });
+
+        // Add neural network animation effect
+        const neuralElements = document.querySelectorAll('.neural-network');
+        neuralElements.forEach(element => {
+            setInterval(() => {
+                const scale = 0.8 + Math.random() * 0.4;
+                const opacity = 0.3 + Math.random() * 0.5;
+                element.style.transform = `scale(${scale})`;
+                element.style.opacity = opacity;
+            }, 2000);
+        });
+
+        // Quantum pulse animation
+        const quantumElements = document.querySelectorAll('.quantum-animation');
+        quantumElements.forEach(element => {
+            element.style.animationDuration = (3 + Math.random() * 2) + 's';
+        });
+
+        // Add interactive button effects
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+
+    <style>
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(0);
+            animation: ripple-animation 0.6s linear;
+            pointer-events: none;
+        }
+        
+        @keyframes ripple-animation {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+        
+        button {
+            position: relative;
+            overflow: hidden;
+        }
+    </style>
+</body>
+</html>
