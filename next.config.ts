@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   /* config options here */
   typescript: {
-    ignoreBuildErrors: true,
+    // Enable TypeScript error checking in production builds
+    ignoreBuildErrors: process.env.NODE_ENV === 'development',
   },
   // 禁用 Next.js 热重载，由 nodemon 处理重编译
   reactStrictMode: false,
@@ -17,8 +18,8 @@ const nextConfig: NextConfig = {
     return config;
   },
   eslint: {
-    // 构建时忽略ESLint错误
-    ignoreDuringBuilds: true,
+    // Enable ESLint error checking in production builds
+    ignoreDuringBuilds: process.env.NODE_ENV === 'development',
   },
 };
 

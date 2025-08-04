@@ -6,7 +6,8 @@ import next from 'next';
 
 const dev = process.env.NODE_ENV !== 'production';
 const currentPort = 3000;
-const hostname = '0.0.0.0';
+// Bind to localhost in production for security, 0.0.0.0 in development for Docker compatibility
+const hostname = dev ? '0.0.0.0' : 'localhost';
 
 // Custom server with Socket.IO integration
 async function createCustomServer() {
@@ -35,8 +36,11 @@ async function createCustomServer() {
     const io = new Server(server, {
       path: '/api/socketio',
       cors: {
-        origin: "*",
-        methods: ["GET", "POST"]
+        origin: process.env.NODE_ENV === 'production' 
+          ? (process.env.ALLOWED_ORIGINS?.split(',') || ["https://yourdomain.com"])
+          : ["http://localhost:3000", "http://127.0.0.1:3000"],
+        methods: ["GET", "POST"],
+        credentials: true
       }
     });
 
